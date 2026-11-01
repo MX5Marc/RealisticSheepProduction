@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="110">
+    <author>Derwen Modding</author>
+    <version>0.2.3.0</version>
+
+    <title>
+        <en>Realistic Sheep Production</en>
+    </title>
+
+    <description>
+        <en><![CDATA[
+Adds seasonal sheep milk production to sheep husbandries using the base game MILK fill type and Giants' husbandry pallet system. Milk shares the existing wool pallet spawn area, fills an existing milk pallet before spawning another, and waits if the pallet area is blocked.
+
+Wool output is seasonal and continuous when no dedicated wool mod is active. This mod does not add shearing events or stored fleece releases.
+
+Compatibility:
+- Realistic Livestock: sheep milk uses individual ewe data where available, including lactation/recent birth, productivity genetics and disease output modifiers. Wool can use RLRM individual sheep data when no external wool system is active.
+- Seasonal Wool Production: when detected, Realistic Sheep Production leaves WOOL untouched so the dedicated shearing system controls wool output.
+- Sheep Pasture Welfare: when detected, pasture condition, welfare, wetness, poaching, stocking pressure and meadow availability apply a conservative output factor to sheep milk and to wool when Realistic Sheep Production is controlling wool.
+        ]]></en>
+    </description>
+
+    <iconFilename>icon_realisticSheepProduction.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <storeItems>
+        <storeItem xmlFilename="pallets/sheepMilkPallet.xml" />
+    </storeItems>
+
+    <extraSourceFiles>
+        <sourceFile filename="src/RealisticSheepProduction.lua" />
+    </extraSourceFiles>
+</modDesc>
