@@ -1,10 +1,10 @@
 -- Realistic Sheep Production
--- v0.2.3
+-- v1.0.0.0
 -- Adds sheep milk as a seasonal pallet output and applies seasonal wool handling where no external wool system is active.
 
 RealisticSheepProduction = RealisticSheepProduction or {}
 
-RealisticSheepProduction.MOD_NAME = g_currentModName or "FS25_RealisticSheepProduction"
+RealisticSheepProduction.MOD_NAME = g_currentModName or "FS25_DM_RealisticSheepProduction"
 RealisticSheepProduction.MOD_DIR = g_currentModDirectory or ""
 
 RealisticSheepProduction.settings = {

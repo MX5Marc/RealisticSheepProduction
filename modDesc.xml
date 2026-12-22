@@ -1,23 +1,27 @@
-<?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<modDesc descVersion="110">
+<?xml version="1.0" encoding="utf-8"?>
+<modDesc descVersion="116">
     <author>Derwen Modding</author>
-    <version>0.2.3.0</version>
+    <version>1.0.0.0</version>
 
     <title>
         <en>Realistic Sheep Production</en>
     </title>
-
     <description>
-        <en><![CDATA[
-Adds seasonal sheep milk production to sheep husbandries using the base game MILK fill type and Giants' husbandry pallet system. Milk shares the existing wool pallet spawn area, fills an existing milk pallet before spawning another, and waits if the pallet area is blocked.
+        <en><![CDATA[Your sheep produce milk and wool with the seasons. Milk output peaks in May and June and pauses from November to January.
 
-Wool output is seasonal and continuous when no dedicated wool mod is active. This mod does not add shearing events or stored fleece releases.
+Look for milk pallets in the wool collection area. The mod fills an existing milk pallet before adding another. If the area is full, clear a space for the next pallet. The milk uses the standard MILK fill type.
 
-Compatibility:
-- Realistic Livestock: sheep milk uses individual ewe data where available, including lactation/recent birth, productivity genetics and disease output modifiers. Wool can use RLRM individual sheep data when no external wool system is active.
-- Seasonal Wool Production: when detected, Realistic Sheep Production leaves WOOL untouched so the dedicated shearing system controls wool output.
-- Sheep Pasture Welfare: when detected, pasture condition, welfare, wetness, poaching, stocking pressure and meadow availability apply a conservative output factor to sheep milk and to wool when Realistic Sheep Production is controlling wool.
-        ]]></en>
+Realistic Livestock can supply individual ewe data. Pasture Welfare can affect output. If Seasonal Wool Production is active, it keeps control of wool.]]></en>
+        <de><![CDATA[Deine Schafe liefern je nach Jahreszeit Milch und Wolle. Die Milchmenge ist im Mai und Juni am höchsten. Von November bis Januar ruht die Milchproduktion.
+
+Die Milchpaletten erscheinen am Abholplatz für Wolle. Eine vorhandene Milchpalette wird zuerst gefüllt. Ist der Platz belegt, schaffe Platz für die nächste Palette. Die Milch nutzt den normalen Fülltyp MILK.
+
+Realistic Livestock kann Daten einzelner Mutterschafe liefern. Pasture Welfare kann die Erträge beeinflussen. Ist Seasonal Wool Production aktiv, steuert dieser Mod weiterhin die Wollproduktion.]]></de>
+        <fr><![CDATA[Vos moutons produisent du lait et de la laine au fil des saisons. La production de lait culmine en mai et juin et s’arrête de novembre à janvier.
+
+Les palettes de lait apparaissent dans la zone de collecte de la laine. Une palette de lait entamée est remplie en priorité. Si la zone est pleine, libérez de la place pour la suivante. Le lait utilise le type de remplissage standard MILK.
+
+Realistic Livestock peut fournir les données de chaque brebis. Pasture Welfare peut influer sur les rendements. Si Seasonal Wool Production est actif, il conserve la gestion de la laine.]]></fr>
     </description>
 
     <iconFilename>icon_realisticSheepProduction.dds</iconFilename>
