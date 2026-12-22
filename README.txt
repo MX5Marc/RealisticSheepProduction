@@ -27,3 +27,6 @@ Expected behaviour by mod combination
 - Realistic Sheep Production + Realistic Livestock + Pasture Welfare: RLRM animal data plus pasture welfare pressure affects sheep milk; wool is affected when this mod controls wool.
 - Realistic Sheep Production + Realistic Livestock + Seasonal Wool Production: RLRM-aware sheep milk + wool handled by Seasonal Wool Production.
 - Realistic Sheep Production + Realistic Livestock + Pasture Welfare + Seasonal Wool Production: RLRM-aware sheep milk affected by pasture welfare; wool handled by Seasonal Wool Production.
+
+Mod for Farming Simulator
+Derwen Modding Licence v1.0 applies to original Derwen material. See LICENSE.txt.
