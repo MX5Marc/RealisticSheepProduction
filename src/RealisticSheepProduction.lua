@@ -1,5 +1,5 @@
 -- Realistic Sheep Production
--- v1.0.0.0
+-- v1.0.0.1
 -- Adds sheep milk as a seasonal pallet output and applies seasonal wool handling where no external wool system is active.
 
 RealisticSheepProduction = RealisticSheepProduction or {}
@@ -124,13 +124,20 @@ function RealisticSheepProduction:install()
         RealisticSheepProduction:onHusbandryPalletsLoad(placeable, savegame)
     end)
 
-    PlaceableHusbandryPallets.onHusbandryAnimalsUpdate = Utils.appendedFunction(PlaceableHusbandryPallets.onHusbandryAnimalsUpdate, function(placeable, clusters)
-        RealisticSheepProduction:onHusbandryAnimalsUpdate(placeable, clusters)
+    -- RLRM may load after us. Wait for all scripts, then wrap its final
+    -- callbacks before the first pallet type captures updateInputAndOutput.
+    local bound = false
+    PlaceableHusbandryPallets.registerOverwrittenFunctions = Utils.prependedFunction(PlaceableHusbandryPallets.registerOverwrittenFunctions, function()
+        if bound then return end
+        bound = true
+        PlaceableHusbandryPallets.onHusbandryAnimalsUpdate = Utils.appendedFunction(PlaceableHusbandryPallets.onHusbandryAnimalsUpdate, function(placeable, clusters)
+            self:onHusbandryAnimalsUpdate(placeable, clusters)
+        end)
+        self:installUpdateInputAndOutputPatch()
     end)
 
     self:installPalletSpawnerLookupPatch()
     self:installUpdatePalletsPatch()
-    self:installUpdateInputAndOutputPatch()
 
     self.installed = true
     self:log("hooks installed")
@@ -612,6 +619,22 @@ function RealisticSheepProduction:getBasegameAnimalProductionData(placeable, clu
 end
 
 
+-- RLRM resolves all disease stages and carriers together. A nil result
+-- includes diseases being disabled, so never retry legacy records in that case.
+local function applyDiseaseOutput(animal, channel, litresPerDay)
+    if type(animal.getDiseaseMultipliers) == "function" then
+        local factors = animal:getDiseaseMultipliers("RealisticSheepProduction")
+        return litresPerDay * (factors and factors[channel] or 1)
+    end
+
+    for _, disease in pairs(animal.diseases or {}) do
+        if type(disease.modifyOutput) == "function" then
+            litresPerDay = disease:modifyOutput(channel, litresPerDay)
+        end
+    end
+    return litresPerDay
+end
+
 function RealisticSheepProduction:calculateRLRMWoolLitresPerHour(placeable)
     if placeable == nil or placeable.spec_husbandryAnimals == nil then
         return nil
@@ -655,13 +678,7 @@ function RealisticSheepProduction:calculateRLRMWoolLitresPerHour(placeable)
                 litresPerDay = litresPerDay * animal.genetics.productivity
             end
 
-            if animal.diseases ~= nil then
-                for _, disease in pairs(animal.diseases) do
-                    if disease ~= nil and disease.modifyOutput ~= nil then
-                        litresPerDay = disease:modifyOutput("pallets", litresPerDay)
-                    end
-                end
-            end
+            litresPerDay = applyDiseaseOutput(animal, "pallets", litresPerDay)
 
             litresPerHour = litresPerHour + math.max(litresPerDay, 0) / 24
         end
@@ -734,13 +751,7 @@ function RealisticSheepProduction:calculateRLRMAnimalMilkLitresPerDay(animal)
 
     local litresPerDay = self.settings.litresPerAdultSheepPerDay * lactationFactor * productivity
 
-    if animal.diseases ~= nil then
-        for _, disease in pairs(animal.diseases) do
-            if disease ~= nil and disease.modifyOutput ~= nil then
-                litresPerDay = disease:modifyOutput("milk", litresPerDay)
-            end
-        end
-    end
+    litresPerDay = applyDiseaseOutput(animal, "milk", litresPerDay)
 
     return math.max(litresPerDay, 0), true, productivity
 end

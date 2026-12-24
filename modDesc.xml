@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<modDesc descVersion="116">
+<modDesc descVersion="117">
     <author>Derwen Modding</author>
-    <version>1.0.0.0</version>
+    <version>1.0.0.1</version>
 
     <title>
         <en>Realistic Sheep Production</en>
@@ -13,21 +13,30 @@ Your sheep produce milk and wool with the seasons. Milk output peaks in May and 
 
 Look for milk pallets in the wool collection area. The mod fills an existing milk pallet before adding another. If the area is full, clear a space for the next pallet. The milk uses the standard MILK fill type.
 
-Realistic Livestock can supply individual ewe data. Pasture Welfare can affect output. If Seasonal Wool Production is active, it keeps control of wool.]]></en>
+Realistic Livestock can supply individual ewe data. Pasture Welfare can affect output. If Seasonal Wool Production is active, it keeps control of wool.
+
+Changelog 1.0.0.1
+- Milk and wool output now reflect disease effects in RLRM 1.5 regardless of mod load order.]]></en>
         <de><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
 
 Deine Schafe liefern je nach Jahreszeit Milch und Wolle. Die Milchmenge ist im Mai und Juni am höchsten. Von November bis Januar ruht die Milchproduktion.
 
 Die Milchpaletten erscheinen am Abholplatz für Wolle. Eine vorhandene Milchpalette wird zuerst gefüllt. Ist der Platz belegt, schaffe Platz für die nächste Palette. Die Milch nutzt den normalen Fülltyp MILK.
 
-Realistic Livestock kann Daten einzelner Mutterschafe liefern. Pasture Welfare kann die Erträge beeinflussen. Ist Seasonal Wool Production aktiv, steuert dieser Mod weiterhin die Wollproduktion.]]></de>
+Realistic Livestock kann Daten einzelner Mutterschafe liefern. Pasture Welfare kann die Erträge beeinflussen. Ist Seasonal Wool Production aktiv, steuert dieser Mod weiterhin die Wollproduktion.
+
+Changelog 1.0.0.1
+- Krankheiten in RLRM 1.5 wirken sich nun unabhängig von der Ladereihenfolge auf die Milch- und Wollproduktion aus.]]></de>
         <fr><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
 
 Vos moutons produisent du lait et de la laine au fil des saisons. La production de lait culmine en mai et juin et s’arrête de novembre à janvier.
 
 Les palettes de lait apparaissent dans la zone de collecte de la laine. Une palette de lait entamée est remplie en priorité. Si la zone est pleine, libérez de la place pour la suivante. Le lait utilise le type de remplissage standard MILK.
 
-Realistic Livestock peut fournir les données de chaque brebis. Pasture Welfare peut influer sur les rendements. Si Seasonal Wool Production est actif, il conserve la gestion de la laine.]]></fr>
+Realistic Livestock peut fournir les données de chaque brebis. Pasture Welfare peut influer sur les rendements. Si Seasonal Wool Production est actif, il conserve la gestion de la laine.
+
+Changelog 1.0.0.1
+- Les maladies de RLRM 1.5 influent désormais sur la production de lait et de laine, quel que soit l’ordre de chargement des mods.]]></fr>
     </description>
 
     <iconFilename>icon_realisticSheepProduction.dds</iconFilename>
